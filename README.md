@@ -1,226 +1,178 @@
-# Wren 🦅
+<div align="center">
 
-> **Enterprise-grade security scanning & autonomous remediation for AI-generated code — from your terminal to production runtime.**  
-> Catch and fix what Cursor, Lovable, Bolt, and v0 leave behind — before it reaches your users.
+# 🦅 Wren
+
+### **Sky-high security for AI-generated code — built for your terminal and coding agents.**
+
+Catch exposed credentials, missing auth checks, and wide-open database rules before they ever leave your editor.
 
 [![npm version](https://img.shields.io/npm/v/wren-security.svg?style=flat-square&color=0284c7)](https://www.npmjs.com/package/wren-security)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![CI Status](https://img.shields.io/github/actions/workflow/status/SreeshanthReddy46/Wren-VibeScan/ci.yml?branch=main&style=flat-square)](https://github.com/SreeshanthReddy46/Wren-VibeScan/actions)
-[![Turborepo](https://img.shields.io/badge/monorepo-Turborepo-ef4444.svg?style=flat-square)](https://turbo.build/repo)
-[![pnpm](https://img.shields.io/badge/pnpm-workspace-orange.svg?style=flat-square)](https://pnpm.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/SreeshanthReddy46/Wren-VibeScan/ci.yml?branch=main&style=flat-square&color=0369a1)](https://github.com/SreeshanthReddy46/Wren-VibeScan/actions)
+[![MCP Ready](https://img.shields.io/badge/MCP-Ready-38bdf8.svg?style=flat-square)](https://modelcontextprotocol.io)
+
+[Quick Start](#-quick-start) · [MCP Agent Loop](#-the-fix-and-verify-loop) · [CLI Commands](#-command-deck) · [Safety Design](#-safety--accuracy-guarantees) · [FAQ](#-faq)
+
+</div>
 
 ---
 
-## What's New in Wren 3.0
+## 🌤️ Why Wren 3.0?
 
-- 🔍 **Live Investigation View**: Transparent multi-step agent reasoning streamed live to your terminal:
-  ```text
-  ⠋ Investigating /api/users/[id]
-    → read_file  app/api/users/[id]/route.ts
-    → search     "requireAuth"  (0 matches)
-    → verdict    HIGH · no auth check in any call path
-  ```
-- 🔧 **Interactive `wren fix` with Diff Preview**: Review proposed unified diff patches and confirm interactively (`[y/n/q]`). Nothing is ever applied silently. Supports `--yes` / `-y` for automated CI/CD pipelines.
-- 👀 **Incremental Watch Mode (`wren watch`)**: Automatically monitors your workspace and re-scans modified files on save with a live dashboard.
-- 🧠 **Structured Ignore Memory (`.wren/ignore.json`)**: Persistent ignore records with explicit reasons so false positives never nag twice. Automatically migrates legacy `.wrenignore` files.
-- 🖥️ **Full-Screen Interactive Terminal UI**: Run `wren` without arguments in any interactive terminal for split-pane navigation, tabbed detail views, and one-key ignores.
+AI coding assistants optimize for getting features working fast. In the process, they often leave behind silent security gaps—hardcoded keys, unauthenticated endpoints, or permissive database rules.
+
+**Wren 3.0** turns security into an automated **fix-and-verify flight check** inside your AI coding workflow:
+
+- **Your agent writes and patches the code.**
+- **Wren acts as the independent judge** over MCP (`stdio`), pre-commit hooks, and your terminal.
 
 ---
 
-## What is Wren?
+## ⚡ Quick Start
 
-Wren is a comprehensive security platform designed specifically for the AI coding era. Modern AI coding assistants prioritize speed and making UI components render immediately, frequently leaving behind critical security vulnerabilities:
-- **Exposed API keys & secrets** (`sk-...`, `sk_live_...`, database credentials)
-- **Unauthenticated route handlers** (`POST`/`PUT`/`DELETE` endpoints lacking session or authorization checks)
-- **Client-side leaked admin credentials** (`NEXT_PUBLIC_` prefixes on private tokens, Supabase service role keys)
-- **Permissive database security rules** (`allow read, write: if true;`)
-- **Runtime Agent Threat Exposures** (Unsanctioned destructive tool calls, privilege escalations, financial/PII leakage in arguments)
+Pick your flight path:
 
-Wren combines sub-second AST parsing, autonomous multi-step agent verification, dual-tier memory caching, one-click patch remediation, and live production runtime agent auditing into a single unified platform.
-
----
-
-## Core Capabilities
-
-```
-                                    ┌─────────────────────────────────────────┐
-                                    │               Wren Engine               │
-                                    └────────────────────┬────────────────────┘
-                                                         │
-         ┌───────────────────────────────┬───────────────┴───────────────┬───────────────────────────────┐
-         ▼                               ▼                               ▼                               ▼
-┌──────────────────┐           ┌──────────────────┐           ┌──────────────────┐           ┌──────────────────┐
-│   Static & AST   │           │    Autonomous    │           │    Dual-Tier     │           │     Runtime      │
-│     Scanner      │           │   Agent Loop     │           │   Agent Memory   │           │  Agent Auditing  │
-│ Sub-second rules │           │ Multi-step tools │           │ AST Hash +       │           │ Live event stream│
-│ & SARIF exports  │           │ & Critic rubric  │           │ pgvector sematic │           │ & HMAC webhooks  │
-└────────┬─────────┘           └────────┬─────────┘           └────────┬─────────┘           └────────┬─────────┘
-         │                              │                              │                              │
-         └──────────────────────────────┼──────────────────────────────┴──────────────────────────────┘
-                                        ▼
-                       ┌──────────────────────────────────┐
-                       │   Autonomous Remediation Agent   │
-                       │    AST Validated Code Patches    │
-                       │   wren fix & GitHub App PRs      │
-                       └──────────────────────────────────┘
-```
-
-### 1. Fast Static & AST Scanner
-- Local static and AST analysis runs in milliseconds with zero remote code uploads.
-- Specialized heuristic rules targeting AI-generated code vulnerabilities.
-- Native SARIF 2.1.0 output for seamless GitHub Code Scanning and Security Tab integration.
-
-### 2. Deep Reasoning Mode with Live Investigation Stream
-- **Multi-step codebase investigation**: When `--llm` is enabled, an autonomous agent inspects call hierarchies, sanitizers, and middleware before finalizing verdicts.
-- **Transparent Investigation Stream**: Watch each step of the agent's reasoning in real time directly in your terminal.
-- **Strictly Read-Only Guarantee**: Three dedicated sandboxed tools (`read_file`, `search_codebase`, `get_call_sites`) allow inspection without any capability to write, modify, execute, or delete files.
-- **Bounded Cost & Safe Fallback**: Capped at 5 tool calls per finding. Ambiguous findings reaching the limit are flagged for manual review with detailed traces stored in `agent_traces`.
-- **Adversarial Critic Judge**: Every finding is evaluated against a strict rubric (`evidenceQuality`, `falsePositiveRisk`, `confidenceScore`) with overrule protection to eliminate false positives before alerting.
-
-### 3. Dual-Tier Cross-Scan Agent Memory
-- **Tier 1 (Instant Local Hash)**: Normalized AST structural hashing checks prior scan verdicts in `<1ms` without making any network calls.
-- **Tier 2 (Semantic Supabase `pgvector`)**: Matches semantically similar vulnerabilities across scans using vector embeddings.
-- **Zero-Leakage Privacy Anonymization**: Automatically redacts secrets, credentials, emails, and absolute paths before pattern storage.
-
-### 4. Interactive Remediation & Watch Mode
-- **Interactive Patch Confirmation**: Colored unified diff preview with confirmation prompt (`[y/n/q]`).
-- **Incremental Watch Mode**: Re-scans modified files on save with a live dashboard.
-- **GitHub App PR Dispatch**: Automatically generates isolated remediation branches and opens pull requests directly from the web dashboard.
-
-### 5. Runtime Agent Auditing & Threat Detection
-- Dedicated `/api/v1/agent-events` endpoint to ingest real-time action logs from customer production AI agents.
-- High-performance threat rules engine (<1ms evaluation):
-  - **`WREN-RUN-001`**: Unsanctioned destructive operation (`delete_user`, `drop_database`).
-  - **`WREN-RUN-002`**: Unauthorized privilege escalation (assigning `admin`/`superuser` roles).
-  - **`WREN-RUN-003`**: Active API keys or tokens leaked into tool arguments.
-  - **`WREN-RUN-004`**: Unmasked financial data or private keys exposed in action parameters.
-- Cryptographic **HMAC-SHA256** webhook notification dispatcher with replay attack tolerance windows.
+<table>
+  <tr>
+    <th>For AI Coding Agents (Cursor / Claude Code)</th>
+    <th>For Instant Terminal Scanning</th>
+    <th>For Every Git Commit</th>
+  </tr>
+  <tr>
+    <td>
+      <code>npx wren-security init --agent</code>
+    </td>
+    <td>
+      <code>npx wren-security check .</code>
+    </td>
+    <td>
+      <code>npx wren-security hook install</code>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Quick Start (Zero Install)
+## 🔄 The Fix-and-Verify Loop
 
-Scan your current codebase instantly using `npx`:
+Connect any MCP-capable editor once and let your agent verify its own changes before finishing a task:
 
-```bash
-npx wren-security check .
+```text
+Agent writes code ──▶ calls wren_scan_diff()
+                          │
+                          ▼
+               Wren returns structured finding
+               (severity, file, line, confidence)
+                          │
+                          ▼
+Agent patches code ─▶ calls wren_verify_fix(finding_id)
+                          │
+                          ▼
+                   resolved ✓  (or still_failing)
 ```
 
-Or launch the full-screen interactive Terminal UI:
+<details>
+<summary><strong>🛠️ Explore the 4 MCP Tools (Click to expand)</strong></summary>
 
-```bash
-npx wren-security
-```
+| Tool | Input | What It Returns |
+| :--- | :--- | :--- |
+| `wren_scan_file` | `path` | Scans a single file the agent just wrote or edited. |
+| `wren_scan_diff` | *(none)* | Scans only uncommitted git changes, hash-cached for speed. |
+| `wren_explain` | `finding_id` | Returns structured reasoning and a safe remediation pattern. |
+| `wren_verify_fix` | `finding_id` | Re-scans the target file after patching and confirms `resolved` or `still_failing`. |
 
-Or install globally:
+</details>
 
-```bash
-npm install -g wren-security
-wren-security check
-```
+<details>
+<summary><strong>🪄 What <code>wren-security init --agent</code> Configures (Click to expand)</strong></summary>
+
+Running `npx wren-security init --agent` sets up your workspace in seconds without overwriting existing servers:
+
+1. Initializes `.wren/` configuration and ignore memory.
+2. Registers the Wren MCP server in `.cursor/mcp.json` and `.mcp.json`.
+3. Adds agent verification rules so your assistant runs `wren_scan_diff` and `wren_verify_fix` before wrapping up a task.
+
+</details>
 
 ---
 
-## CLI Commands & Options
+## 🧭 Command Deck
 
-### 1. `wren-security check [path]` (or `wren check`)
+| Command | Purpose |
+| :--- | :--- |
+| `wren-security init --agent` | One-command MCP & agent rules setup for Cursor and Claude Code |
+| `wren-security mcp` | Starts the stdio MCP server for AI coding agents |
+| `wren-security hook install` | Installs a pre-commit git hook that blocks commits with critical findings |
+| `wren-security live` | Opens a read-only live terminal view of MCP agent activity |
+| `wren-security check [path]` | Scans a file or directory (supports `--format json`, `sarif`, `table`) |
+| `wren-security watch [path]` | Watches your workspace and re-scans modified files on save |
+| `wren-security fix [findingId]` | Interactive diff preview and patch confirmation |
 
-Scans your files for security vulnerabilities:
+<details>
+<summary><strong>👀 Preview: Read-Only Live Agent Monitor (Click to expand)</strong></summary>
 
-```bash
-wren-security check
-wren-security check ./src
-wren-security check --fail-on-critical
-wren-security check --fail-on high
-wren-security check --format sarif -o results.sarif
-wren-security check --format json -o wren-report.json
-wren-security check --llm
-wren-security check --async
+Run `wren-security live` in a second terminal to watch what your coding agent is asking Wren in real time:
+
+```text
+╭──────────────────────────────────────────────────────────────────╮
+│ 🦅 Wren 3.0 — Live Agent Activity (Read-Only)          ./my-app  │
+╰──────────────────────────────────────────────────────────────────╯
+  ✔ wren_scan_diff    Scanned 2 changed file(s): 1 finding(s) (18ms)
+  ✔ wren_explain      Explained WREN-AUTH-001 (4ms)
+  ✔ wren_verify_fix   Resolved finding (14ms)
+
+Read-only monitor · Press Ctrl+C to exit
 ```
 
-| Flag | Type | Description | Default |
-|---|---|---|---|
-| `[path]` | `string` | Target directory to scan | `.` (current dir) |
-| `--async` | `boolean` | Dispatch scan to background queue and stream progress | `false` |
-| `--fail-on-critical` | `boolean` | Exit code `1` if critical findings are found | `false` |
-| `--fail-on <severity>`| `string` | Exit code `1` if findings at or above threshold exist (`critical`, `high`, `medium`) | — |
-| `--format <format>` | `string` | Output format: `terminal`, `table`, `json`, or `sarif` | `terminal` |
-| `--llm` | `boolean` | Enable multi-step Deep Reasoning investigation with live terminal steps | `false` |
-| `-o, --output <file>` | `string` | Write report output directly to a file | stdout |
-| `-q, --quiet` | `boolean` | Suppress spinners and non-essential progress output | `false` |
-| `--api-key <key>` | `string` | Wren Cloud or Anthropic API key | — |
-| `-v, --version` | `boolean` | Display version number | — |
-| `-h, --help` | `boolean` | Show help and options | — |
+</details>
 
 ---
 
-### 2. `wren-security watch [path]` (or `wren watch`)
+## 🛡️ Safety & Accuracy Guarantees
 
-Starts incremental watch mode, monitoring your project for file modifications and re-scanning automatically on save:
+<details>
+<summary><strong>🎯 Confidence Threshold & <code>needs_review</code> Gating</strong></summary>
 
-```bash
-wren-security watch
-wren-security watch ./src
-```
+False positives are costly when an AI agent is in the loop—an agent will obediently rewrite safe code to satisfy a noisy alert.
 
----
+- Findings above the confidence threshold are marked `actionable`.
+- Ambiguous matches (such as test fixtures, documentation examples, or custom auth wrappers) are marked `needs_review` and **never** instruct the agent to modify code.
 
-### 3. `wren-security fix [findingId]` (or `wren fix`)
+</details>
 
-Generates an AST-verified remediation patch with colored diff preview and interactive confirmation:
+<details>
+<summary><strong>🧱 Prompt-Injection-Hardened Structured Output</strong></summary>
 
-```bash
-wren-security fix
-wren-security fix --yes
-wren-security fix --dry-run
-wren-security fix --open-pr --repo owner/repo
-```
+Scanned source code is untrusted input. All MCP tool responses:
 
-| Flag | Type | Description | Default |
-|---|---|---|---|
-| `[findingId]` | `string` | ID of the finding to remediate | First finding |
-| `-y, --yes` | `boolean` | Apply patch directly without interactive confirmation | `false` |
-| `--dry-run` | `boolean` | Preview unified diff patch without writing to disk | `false` |
-| `--apply-locally` | `boolean` | Apply verified patch directly to the target file on disk | `false` |
-| `--open-pr` | `boolean` | Create a branch and open a GitHub Pull Request | `false` |
-| `--repo <owner/repo>`| `string` | Target GitHub repository (auto-detected from git remote) | Local remote |
-| `--file <file>` | `string` | Target file path to patch | — |
-| `--api-url <url>` | `string` | Custom Wren Cloud API endpoint | `http://localhost:3000` |
+- Return **plain structured JSON data** (`dataOnly: true`), never imperative agent instructions.
+- Sanitize control characters and neutralize directive-style text inside code excerpts so malicious comments in scanned files cannot steer the calling agent.
+- Enforce a **20-second hard timeout** per tool call so an agent never hangs waiting on a scan.
+
+</details>
 
 ---
 
-### 4. Configuration & Auth Commands
+## ❓ FAQ
 
-```bash
-wren-security init
-wren-security login <token>
-wren-security logout
-```
+<details>
+<summary><strong>Does Wren upload my source code anywhere?</strong></summary>
 
----
+Local static, AST, diff, and MCP scans run **100% locally** on your machine. Nothing leaves your computer unless you explicitly opt into cloud features or remote reasoning.
 
-## Development & Monorepo Workflows
+</details>
 
-### Prerequisites
-- Node.js >= 18.0.0
-- pnpm >= 10.0.0
+<details>
+<summary><strong>What if I don't use an MCP-capable editor?</strong></summary>
 
-### Getting Started
+Install the pre-commit gate with `npx wren-security hook install` or run `npx wren-security check .` in your terminal or CI pipeline.
 
-```bash
-git clone https://github.com/SreeshanthReddy46/Wren-VibeScan.git
-cd Wren-VibeScan
-
-pnpm install
-pnpm dev
-pnpm build
-pnpm -r typecheck
-pnpm --filter @wren/core test
-pnpm --filter wren-security test
-```
+</details>
 
 ---
 
-## License
+<div align="center">
 
-[MIT](LICENSE) © Wren Security
+Built under the [MIT License](LICENSE) · [Website](https://wren.dev) · [npm Package](https://www.npmjs.com/package/wren-security)
+
+</div>
