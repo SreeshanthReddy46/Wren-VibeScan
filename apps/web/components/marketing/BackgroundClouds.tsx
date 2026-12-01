@@ -30,16 +30,12 @@ export function BackgroundClouds() {
 
       <svg className="absolute w-0 h-0" aria-hidden="true">
         <defs>
-          <filter id="cloud-puff-filter" x="-30%" y="-30%" width="160%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="4" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="32" xChannelSelector="R" yChannelSelector="G" />
-            <feGaussianBlur stdDeviation="2.5" />
+          <filter id="cloud-puff-filter" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="8" />
           </filter>
 
-          <filter id="cloud-wisp-filter" x="-30%" y="-30%" width="160%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="3" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" />
-            <feGaussianBlur stdDeviation="2" />
+          <filter id="cloud-wisp-filter" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" />
           </filter>
 
           <radialGradient id="cloud-core-grad-1" cx="50%" cy="35%" r="60%">

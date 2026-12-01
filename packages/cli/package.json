@@ -1,6 +1,6 @@
 {
   "name": "wren-security",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Security scanning for AI-generated code, from your terminal.",
   "bin": {
     "wren-security": "./dist/cli.js",
@@ -47,6 +47,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.123.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "boxen": "7.1.1",
     "cac": "6.7.14",
     "chalk": "5.3.0",
@@ -54,7 +55,8 @@
     "ink": "6.0.0",
     "ora": "8.1.1",
     "picocolors": "1.1.1",
-    "react": "19.0.0"
+    "react": "19.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "22.13.4",

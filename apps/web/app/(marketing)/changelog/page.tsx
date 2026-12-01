@@ -11,6 +11,21 @@ export const metadata = {
 export default function ChangelogPage() {
   const releases = [
     {
+      version: "v3.0.0",
+      date: "December 1, 2026",
+      title: "Wren MCP Server, Fix-and-Verify Loop & Pre-Commit Gate",
+      description:
+        "Wren 3.0 brings security verification directly into AI coding agents over MCP, backed by an incremental file-hash cache, confidence-gated findings, and prompt-injection-hardened structured responses.",
+      features: [
+        "Stdio MCP server (`wren-security mcp`) with 4 tools: wren_scan_file, wren_scan_diff, wren_explain, and wren_verify_fix",
+        "Incremental diff scanning cached by SHA-256 hash in .wren/cache with a 20s hard timeout",
+        "One-command agent setup (`wren-security init --agent`) for Cursor and Claude Code",
+        "Pre-commit git hook gate (`wren-security hook install`) blocking commits with critical findings",
+        "Read-only live Ink terminal monitor (`wren-security live`) for agent activity",
+        "Confidence threshold (`needs_review` gating) and prompt-injection neutralization on scanned code excerpts",
+      ],
+    },
+    {
       version: "v0.4.0",
       date: "August 24, 2026",
       title: "Supabase & Convex Rule Analyzers, GitHub PR Bot",

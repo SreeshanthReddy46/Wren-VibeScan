@@ -92,6 +92,7 @@ export function FlyingWren() {
   const activeHeadingPosRef = React.useRef<{ x: number; y: number }>({ x: 200, y: 130 });
   const currentHeadingRef = React.useRef<HTMLElement | null>(null);
   const animFrameRef = React.useRef<number | null>(null);
+  const startAnimRef = React.useRef<(() => void) | null>(null);
   const isActivelyScrolling = React.useRef(false);
   const scrollStopTimer = React.useRef<NodeJS.Timeout | null>(null);
   const roamTimeRef = React.useRef(0);
@@ -201,6 +202,7 @@ export function FlyingWren() {
         bird.isFlying = true;
         bird.perched = false;
       });
+      startAnimRef.current?.();
 
       if (scrollStopTimer.current) clearTimeout(scrollStopTimer.current);
 
@@ -240,6 +242,7 @@ export function FlyingWren() {
 
       const birdsToAnimate = mobileMode ? [birdsRef.current[0]] : birdsRef.current;
 
+      let anyMoving = isActivelyScrolling.current;
       birdsToAnimate.forEach((bird, i) => {
         let targetX = bird.restX;
         let targetY = bird.restY;
@@ -300,6 +303,10 @@ export function FlyingWren() {
           }
         }
 
+      let anyMoving = isActivelyScrolling.current;
+        if (bird.isFlying || Math.abs(bird.restX - bird.x) > 0.5 || Math.abs(bird.restY - bird.y) > 0.5 || Math.abs(bird.rotation) > 0.5) {
+          anyMoving = true;
+        }
         const el = document.getElementById(`flying-wren-bird-${i}`);
         if (el) {
           el.style.transform = `translate3d(${bird.x}px, ${bird.y}px, 0) scaleX(${bird.scaleX}) rotate(${bird.rotation}deg)`;
@@ -318,13 +325,25 @@ export function FlyingWren() {
         }
       });
 
-      animFrameRef.current = requestAnimationFrame(updateFlockPhysics);
+      if (anyMoving) {
+        animFrameRef.current = requestAnimationFrame(updateFlockPhysics);
+      } else {
+        animFrameRef.current = null;
+      }
     };
 
-    animFrameRef.current = requestAnimationFrame(updateFlockPhysics);
+    const startAnim = () => {
+      if (animFrameRef.current === null) {
+        animFrameRef.current = requestAnimationFrame(updateFlockPhysics);
+      }
+    };
+    startAnimRef.current = startAnim;
+    startAnim();
 
     return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      startAnimRef.current = null;
+      if (animFrameRef.current !== null) cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
     };
   }, [mounted]);
 

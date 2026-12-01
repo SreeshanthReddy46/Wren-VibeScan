@@ -44,6 +44,20 @@ export default function InstallationPage() {
         <CodeBlock code="wren-security check" title="Terminal" />
       </div>
 
+      <div className="sky-glow-card sky-glow-gold p-6 sm:p-8 rounded-3xl border border-sky-200/80 bg-white/85 backdrop-blur-md space-y-4 shadow-xs">
+        <h2 className="text-xl font-bold text-zinc-950">Method 3: Connect to Cursor or Claude Code (MCP)</h2>
+        <p className="text-sm text-zinc-700 leading-relaxed">
+          Configure Wren&apos;s MCP server and agent verification rules in one command so your coding assistant runs{" "}
+          <code className="bg-sky-50 text-sky-900 px-1 py-0.5 rounded font-mono text-xs">wren_scan_diff</code> and{" "}
+          <code className="bg-sky-50 text-sky-900 px-1 py-0.5 rounded font-mono text-xs">wren_verify_fix</code> automatically:
+        </p>
+        <CodeBlock code="npx wren-security init --agent" title="Terminal" />
+        <p className="text-xs text-zinc-600">
+          Optionally install the pre-commit gate to block commits with critical findings:
+        </p>
+        <CodeBlock code="npx wren-security hook install" title="Terminal" />
+      </div>
+
       <div className="p-6 rounded-2xl border border-sky-200/70 bg-sky-50/60 space-y-3">
         <div className="flex items-center gap-2 font-bold text-sm text-sky-950">
           <HelpCircle className="h-4 w-4 text-sky-800" />
@@ -76,6 +90,22 @@ export default function InstallationPage() {
               <tr>
                 <td className="p-4 font-mono font-bold text-zinc-950">--fail-on-critical</td>
                 <td className="p-4 leading-relaxed">Stops build scripts if high-danger issues (like leaked keys) exist.</td>
+              </tr>
+              <tr>
+                <td className="p-4 font-mono font-bold text-zinc-950">npx wren-security init --agent</td>
+                <td className="p-4 leading-relaxed">Configures MCP (<code className="font-mono text-zinc-800">.cursor/mcp.json</code>, <code className="font-mono text-zinc-800">.mcp.json</code>) and agent rules.</td>
+              </tr>
+              <tr>
+                <td className="p-4 font-mono font-bold text-zinc-950">npx wren-security mcp</td>
+                <td className="p-4 leading-relaxed">Starts the stdio MCP server exposing scan, explain, and verify tools.</td>
+              </tr>
+              <tr>
+                <td className="p-4 font-mono font-bold text-zinc-950">npx wren-security hook install</td>
+                <td className="p-4 leading-relaxed">Installs a pre-commit git hook that blocks commits with critical findings.</td>
+              </tr>
+              <tr>
+                <td className="p-4 font-mono font-bold text-zinc-950">npx wren-security live</td>
+                <td className="p-4 leading-relaxed">Opens a read-only Ink monitor of live MCP agent requests.</td>
               </tr>
             </tbody>
           </table>

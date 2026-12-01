@@ -9,6 +9,8 @@ export * from "./file-discovery";
 export * from "./static-scan";
 export * from "./ast-scan";
 export * from "./llm-reasoning";
+export * from "./incremental-scan";
+export * from "./confidence";
 export * from "./agent/types";
 export * from "./agent/loop";
 export * from "./agent/tools";
@@ -31,6 +33,7 @@ export * from "./runtime/rules";
 export * from "./runtime/engine";
 export * from "./eval/types";
 export * from "./eval/dataset";
+export * from "./eval/adversarial-dataset";
 export * from "./eval/metrics";
 export * from "./eval/runner";
 

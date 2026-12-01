@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/marketing/HeroSection";
 import { ProblemSection } from "@/components/marketing/ProblemSection";
 import { DemoSection } from "@/components/marketing/DemoSection";
 import { HowItWorksSection } from "@/components/marketing/HowItWorksSection";
+import { AgentMcpSection } from "@/components/marketing/AgentMcpSection";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import { WaitlistSection } from "@/components/marketing/WaitlistSection";
 
@@ -19,6 +20,7 @@ export default function HomePage() {
       <ProblemSection />
       <DemoSection />
       <HowItWorksSection />
+      <AgentMcpSection />
       <PricingSection />
       <WaitlistSection />
     </>

@@ -6,6 +6,9 @@ import { runInitCommand } from "./commands/init";
 import { runLoginCommand } from "./commands/login";
 import { runLogoutCommand } from "./commands/logout";
 import { runWatchCommand } from "./commands/watch";
+import { runHookCommand } from "./commands/hook";
+import { startMcpServer } from "./mcp/server";
+import { startLiveMcpView } from "./ui/live";
 import { reportCrash } from "./telemetry/crash-reporter";
 import { ExitCode } from "./utils/exit-codes";
 import { startInteractiveTui, shouldLaunchTui } from "./ui/index";
@@ -33,6 +36,11 @@ if (shouldLaunchTui(args)) {
     });
 } else {
   const cli = cac("wren-security");
+
+  let version = "3.0.0";
+  try {
+    version = require("../package.json").version;
+  } catch {}
 
   cli
     .command("[path]", "Scan codebase for AI-generated security vulnerabilities")
@@ -65,10 +73,15 @@ if (shouldLaunchTui(args)) {
     });
 
   cli
-    .command("init", "Initialize Wren configuration (.wrenignore and .wrenrc.json)")
-    .action(() => {
+    .command("init", "Initialize Wren configuration (.wren/ignore.json, .wren/config.json, and optional --agent MCP setup)")
+    .option("--agent", "Write MCP server config and agent verification rules for Cursor and Claude Code")
+    .option("--editor <editor>", "Target editor for --agent setup: cursor, claude, or all (default: all)")
+    .action((options) => {
       try {
-        runInitCommand();
+        runInitCommand({
+          agent: Boolean(options.agent),
+          editor: options.editor,
+        });
       } catch (error) {
         handleCliError(error);
       }
@@ -128,10 +141,43 @@ if (shouldLaunchTui(args)) {
       }
     });
 
-  let version = "3.0.0";
-  try {
-    version = require("../package.json").version;
-  } catch {}
+  cli
+    .command("mcp [path]", "Start Wren MCP server over stdio for AI coding agents")
+    .option("--timeout <ms>", "Hard timeout per tool call in milliseconds (default: 20000)")
+    .action(async (targetPath = ".", options) => {
+      try {
+        const parsedTimeout = options.timeout ? Number(options.timeout) : undefined;
+        const timeoutMs =
+          parsedTimeout !== undefined && Number.isFinite(parsedTimeout) && parsedTimeout > 0
+            ? parsedTimeout
+            : undefined;
+        await startMcpServer({ targetDir: targetPath, timeoutMs, version });
+      } catch (error) {
+        handleCliError(error);
+      }
+    });
+
+  cli
+    .command("hook <action>", "Install, uninstall, or run the Wren pre-commit git hook")
+    .action(async (action) => {
+      try {
+        const exitCode = await runHookCommand(action);
+        process.exit(exitCode);
+      } catch (error) {
+        handleCliError(error);
+      }
+    });
+
+  cli
+    .command("live [path]", "Open read-only live view of MCP agent requests")
+    .action(async (targetPath = ".") => {
+      try {
+        const exitCode = await startLiveMcpView(targetPath);
+        process.exit(exitCode);
+      } catch (error) {
+        handleCliError(error);
+      }
+    });
 
   cli.help();
   cli.version(version);

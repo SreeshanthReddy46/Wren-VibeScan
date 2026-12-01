@@ -24,6 +24,8 @@ export interface SuggestedFix {
   diff?: string;
 }
 
+export type ReviewStatus = "actionable" | "needs_review";
+
 export interface Finding {
   id: string;
   ruleId: string;
@@ -37,6 +39,8 @@ export interface Finding {
   cwe?: string;
   owaspCategory?: string;
   isAiGeneratedPattern?: boolean;
+  confidence?: number;
+  reviewStatus?: ReviewStatus;
 }
 
 export interface ScanSummary {

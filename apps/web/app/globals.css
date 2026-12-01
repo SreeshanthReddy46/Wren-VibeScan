@@ -129,6 +129,64 @@
   animation: feather-fade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.wren-logo-3d-stage {
+  perspective: 360px;
+}
+
+@keyframes wren-logo-fly-3d {
+  0% {
+    transform: translate3d(-1.5px, 1.5px, 0px) rotateY(-12deg) rotateX(6deg) rotateZ(-4deg);
+  }
+  25% {
+    transform: translate3d(1px, -2px, 6px) rotateY(8deg) rotateX(-8deg) rotateZ(3deg);
+  }
+  50% {
+    transform: translate3d(2px, 0.5px, 3px) rotateY(14deg) rotateX(4deg) rotateZ(5deg);
+  }
+  75% {
+    transform: translate3d(-0.5px, -1.5px, 7px) rotateY(-6deg) rotateX(-6deg) rotateZ(-2deg);
+  }
+  100% {
+    transform: translate3d(-1.5px, 1.5px, 0px) rotateY(-12deg) rotateX(6deg) rotateZ(-4deg);
+  }
+}
+
+@keyframes wren-logo-flap-front {
+  0%, 100% {
+    transform: rotateX(0deg) rotateZ(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotateX(48deg) rotateZ(-14deg) scaleY(0.72);
+  }
+}
+
+@keyframes wren-logo-flap-back {
+  0%, 100% {
+    transform: rotateX(10deg) rotateZ(4deg) scaleY(0.95);
+  }
+  50% {
+    transform: rotateX(-42deg) rotateZ(-10deg) scaleY(0.7);
+  }
+}
+
+.wren-logo-3d-flight {
+  transform-style: preserve-3d;
+  animation: wren-logo-fly-3d 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wren-logo-wing-front {
+  transform-origin: 31px 31px;
+  animation: wren-logo-flap-front 0.34s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wren-logo-wing-back {
+  transform-origin: 27px 30px;
+  animation: wren-logo-flap-back 0.34s ease-in-out infinite;
+  will-change: transform;
+}
+
 @keyframes uniform-drift-ltr {
   0% {
     transform: translate3d(calc(-100% - 100px), 0px, 0);

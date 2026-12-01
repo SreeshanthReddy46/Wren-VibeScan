@@ -4,6 +4,8 @@ export * from "@wren/shared-types";
 export { runCheckCommand } from "./commands/check";
 export { runFixCommand } from "./commands/fix";
 export type { FixCommandOptions } from "./commands/fix";
+export { runInitCommand } from "./commands/init";
+export type { InitCommandOptions } from "./commands/init";
 export { formatTerminalReport } from "./report/terminal-formatter";
 export { formatTableReport } from "./report/table-formatter";
 export { formatJsonReport } from "./report/json-formatter";
@@ -46,6 +48,9 @@ export { StatusBar } from "./ui/components/StatusBar";
 export { appendIgnoreRule } from "./ui/ignore-handler";
 export { App } from "./ui/App";
 export { startInteractiveTui, shouldLaunchTui } from "./ui/index";
+export { LiveMcpView } from "./ui/LiveMcpView";
+export type { LiveMcpViewProps } from "./ui/LiveMcpView";
+export { startLiveMcpView } from "./ui/live";
 export {
   loadIgnoreStore,
   addIgnoreEntry,
@@ -56,3 +61,33 @@ export {
 export type { IgnoreEntry, IgnoreStore } from "./ignore/ignore-store";
 export { runWatchCommand, isWatchableFile } from "./commands/watch";
 export type { WatchCommandOptions } from "./commands/watch";
+export {
+  installPreCommitHook,
+  uninstallPreCommitHook,
+  runPreCommitGate,
+  runHookCommand,
+} from "./commands/hook";
+export type { HookInstallResult, HookUninstallResult } from "./commands/hook";
+export { createWrenMcpServer, startMcpServer } from "./mcp/server";
+export type { McpServerOptions } from "./mcp/server";
+export {
+  DEFAULT_MCP_TOOL_TIMEOUT_MS,
+  withHardTimeout,
+  sanitizeUntrustedText,
+  handleWrenScanFile,
+  handleWrenScanDiff,
+  handleWrenExplain,
+  handleWrenVerifyFix,
+} from "./mcp/handlers";
+export type {
+  McpFindingRecord,
+  McpScanPayload,
+  McpExplainPayload,
+  McpVerifyFixPayload,
+} from "./mcp/handlers";
+export {
+  getMcpEventsFilePath,
+  appendMcpEvent,
+  readRecentMcpEvents,
+} from "./mcp/events";
+export type { McpToolEvent } from "./mcp/events";

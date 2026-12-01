@@ -12,6 +12,7 @@ import { computeMetrics } from "./metrics";
 import { discoverFiles } from "../file-discovery";
 import { runStaticScan } from "../static-scan";
 import { runAstScan } from "../ast-scan";
+import { applyConfidenceThreshold } from "../confidence";
 
 export async function runAccuracyEvaluation(
   options: EvalRunnerOptions = {}
@@ -30,7 +31,14 @@ export async function runAccuracyEvaluation(
       const files = discoverFiles(snippetDir);
       const staticFindings = runStaticScan(files);
       const astFindings = runAstScan(files);
-      const combined = [...staticFindings, ...astFindings];
+      let combined = [...staticFindings, ...astFindings];
+
+      if (options.confidenceThreshold !== undefined) {
+        const contentMap = new Map<string, string>([[snippet.fileName.replace(/\\/g, "/"), snippet.code]]);
+        combined = applyConfidenceThreshold(combined, options.confidenceThreshold, contentMap).filter(
+          (f) => f.reviewStatus === "actionable"
+        );
+      }
 
       const detectedRuleIds = combined.map((f) => f.ruleId);
       const hasFindings = combined.length > 0;

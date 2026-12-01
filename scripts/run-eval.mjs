@@ -1,17 +1,30 @@
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
-import { runAccuracyEvaluation } from "../packages/core/dist/index.js";
+import {
+  runAccuracyEvaluation,
+  ADVERSARIAL_DATASET,
+  DEFAULT_CONFIDENCE_THRESHOLD,
+} from "../packages/core/dist/index.js";
 
+const isAdversarial = process.argv.includes("--adversarial");
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const benchmarksDir = path.join(rootDir, "benchmarks");
 const historyFile = path.join(benchmarksDir, "accuracy-history.json");
 
-console.log("🦅 Running Wren Accuracy Benchmark Evaluation (100 Ground-Truth Samples)...");
+console.log(
+  isAdversarial
+    ? `🦅 Running Wren Adversarial Accuracy Evaluation (${ADVERSARIAL_DATASET.length} Hard Samples, threshold=${DEFAULT_CONFIDENCE_THRESHOLD})...`
+    : "🦅 Running Wren Accuracy Benchmark Evaluation (100 Ground-Truth Samples)..."
+);
 
 const startTime = Date.now();
-const evalResult = await runAccuracyEvaluation();
+const evalResult = await runAccuracyEvaluation(
+  isAdversarial
+    ? { snippets: ADVERSARIAL_DATASET, confidenceThreshold: DEFAULT_CONFIDENCE_THRESHOLD }
+    : {}
+);
 const durationMs = Date.now() - startTime;
 
 console.log("\n===============================================================================");
