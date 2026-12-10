@@ -59,7 +59,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "22.13.4",
+    "@types/node": "26.6.5",
     "@types/react": "19.0.8",
     "@wren/config": "workspace:*",
     "@wren/core": "workspace:*",
